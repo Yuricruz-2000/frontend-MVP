@@ -1,0 +1,393 @@
+/**
+ * @file agenda.css
+ * @description Estilos para a página de Agenda (Tela 4) e
+ * o modal de "Adicionar Compromisso".
+
+ *
+ * Depende de variáveis CSS (ex: var(--verde-principal))
+ * definidas no arquivo CSS mestre (ex: style.css).
+ */
+
+/* ===================================================
+   ESTILOS DA PÁGINA DE AGENDA (Tela 4)
+   =================================================== */
+
+/* --- Cabeçalho da Página (Título + Botão) --- */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.page-header h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--texto-principal);
+    margin-bottom: 0;
+}
+
+/* --- Botão Primário (Verde) --- */
+.btn-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 16px;
+    background-color: var(--azul);
+    color: var(--branco);
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--azulescuro);
+}
+
+/* --- Lista de Itens da Agenda --- */
+.agenda-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.agenda-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--branco);
+    border: 1px solid var(--verde-secundario);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--sombra-card);
+    transition: all 0.3s ease;
+}
+
+.agenda-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 167, 157, 0.1);
+}
+
+.agenda-item h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.agenda-item p {
+    font-size: 14px;
+    color: var(--texto-secundario);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.agenda-item p .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.item-status {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+.item-status.pending {
+    background-color: #FFF8E1; /* Amarelo claro */
+    color: #F57F17; /* Laranja/Amarelo escuro */
+}
+
+/* ===================================================
+   ESTILOS DO MODAL (POP-UP)
+   =================================================== */
+
+/* --- Fundo Escuro (Overlay) --- */
+.modal-overlay {
+    display: none; /* ESCONDIDO POR PADRÃO */
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Caixa Branca (Conteúdo Padrão) --- */
+.modal-content {
+    position: relative;
+    background-color: #FFFFFF;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 500px;
+}
+
+/* --- Modal Pequeno (Para Alertas/Confirmações) --- */
+.modal-content.modal-sm {
+    max-width: 400px;
+    padding: 32px;
+    text-align: center;
+}
+
+.modal-content h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 24px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.modal-content p {
+    font-size: 16px;
+    color: var(--texto-secundario);
+    margin-bottom: 32px;
+    line-height: 1.5;
+}
+
+/* --- Ações do Modal (Botões) --- */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* Botão Secundário (Cancelar) */
+.btn-secondary {
+    padding: 12px 24px;
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 16px;
+    background-color: var(--fundo-claro);
+    color: var(--texto-secundario);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #E0E0E0;
+}
+
+/* Botão de Perigo (Excluir) */
+.btn-danger {
+    background-color: #FFEBEE;
+    color: #D32F2F;
+    border: 1px solid #FFCDD2;
+    padding: 12px 24px;
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    background-color: #FFCDD2;
+}
+
+/* --- Botão de Fechar (X) --- */
+.modal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    line-height: 1;
+    color: var(--texto-secundario);
+}
+
+.modal-close-btn .material-symbols-outlined {
+    font-size: 28px;
+}
+
+/* --- Formulário dentro do Modal --- */
+.modal-form-group {
+    margin-bottom: 20px;
+}
+
+.modal-form-group label {
+    display: block;
+    font-family: var(--fonte-corpo);
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--texto-secundario);
+    margin-bottom: 8px;
+}
+
+.modal-form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-family: var(--fonte-corpo);
+    border: 1px solid #D9D9D9;
+    border-radius: 8px;
+    background-color: var(--fundo);
+}
+
+.modal-form-group input:focus {
+    outline: none;
+    border-color: var(--verde-principal);
+    box-shadow: 0 0 0 3px rgba(0, 167, 157, 0.2);
+}
+
+#agenda-form .btn-primary {
+    width: 100%;
+    margin-top: 16px;
+    justify-content: center; /* Centraliza o texto do botão */
+}
+
+/* ===================================================
+   AÇÕES DOS ITENS (Concluir, Desfazer, Excluir)
+   =================================================== */
+
+/* Container para os botões de ação */
+.item-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Estilo base para os botões de ação */
+.btn-action {
+    background-color: var(--fundo);
+    border: 1px solid var(--verde-secundario);
+    color: var(--texto-secundario);
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-action .material-symbols-outlined {
+    font-size: 20px;
+}
+
+/* Estilo (hover) do botão Concluir (Verde) */
+.btn-action.btn-complete:hover {
+    background-color: var(--verde-secundario);
+    color: var(--verde-principal);
+    border-color: var(--verde-principal);
+}
+
+/* Estilo (hover) do botão Excluir (Vermelho) */
+.btn-action.btn-delete:hover {
+    background-color: #FFF0F0;
+    color: #D32F2F;
+    border-color: #D32F2F;
+}
+
+/* Estilo (base e hover) do botão 'Desfazer' (Amarelo) */
+.btn-action.btn-undo {
+    background-color: #FFF8E1;
+    color: #F57F17;
+    border-color: #FDE68A;
+}
+
+.btn-action.btn-undo:hover {
+    background-color: #FDE68A;
+    border-color: #F57F17;
+}
+
+/* --- Estilos de Status e Visibilidade --- */
+
+/* Estilo do status 'Concluído' */
+.agenda-item.completed .item-status {
+    background-color: #E8F5E9; /* Verde claro */
+    color: #2E7D32; /* Verde escuro */
+}
+
+/* Estiliza o card inteiro quando concluído */
+.agenda-item.completed {
+    background-color: #F9F9F9;
+    border-color: #E0E0E0;
+}
+
+/* Estiliza o texto do item concluído */
+.agenda-item.completed .item-info h3 {
+    color: var(--texto-secundario);
+    text-decoration: line-through;
+}
+
+/* --- LÓGICA DE VISIBILIDADE DOS BOTÕES --- */
+
+/* 1. Por padrão, esconda o botão 'Desfazer' */
+.agenda-item .btn-undo {
+    display: none;
+}
+
+/* 2. Em estado PENDENTE: mostre 'Concluir', esconda 'Desfazer' */
+.agenda-item.pending .btn-complete {
+    display: flex;
+}
+.agenda-item.pending .btn-undo {
+    display: none;
+}
+
+/* 3. Em estado CONCLUÍDO: esconda 'Concluir', mostre 'Desfazer' */
+.agenda-item.completed .btn-complete {
+    display: none;
+}
+.agenda-item.completed .btn-undo {
+    display: flex;
+}
+
+
+/* ===================================================
+ * LAYOUT STICKY FOOTER (Global)
+ * * ===================================================
+ *
+ * Corrige o layout para que o rodapé (footer)
+ * permaneça na parte inferior da tela, mesmo em páginas curtas.
+ */
+
+/* 1. Configura o Body */
+body {
+    display: flex;
+    flex-direction: column; /* Organiza os filhos em coluna */
+    min-height: 100vh;     /* Altura mínima de 100% da tela */
+    margin: 0;
+    background-color: var(--fundo); /* Cor de fundo da página */
+}
+
+/* 2. Configura o Container Principal */
+.app-container {
+    flex-grow: 1; /* Permite que este elemento "cresça" e empurre o rodapé */
+}
+
+/* 3. Estilo do Rodapé */
+.app-footer {
+    width: 100%;
+    background-color: var(--azul);
+    border-top: 1px solid var(--verde-secundario);
+    padding: 24px 0;
+    text-align: center;
+    color: var(--branco);
+    font-size: 14px;
+    
+    /* Impede que o rodapé encolha */
+    flex-shrink: 0; 
+}
+
+/* 4. Conteúdo do Rodapé */
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
